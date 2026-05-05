@@ -6,6 +6,43 @@
 <body>
 
 <pre>
+def update_record():
+    rec = []
+    f = open('students.csv', 'r')
+    data = csv.reader(f)
+
+    h = next(data)
+    rec.append(h) # Adding header to our list
+    roll = input("Enter roll number: ")
+
+    found = False
+    for row in data:
+        if row[0] == roll:
+            found = True
+            new_name = input("Enter new name: ")
+            # Constructing the updated row using new name and old data for the rest
+            d = [roll, new_name, row[2], row[3], row[4]]
+            rec.append(d)
+        else:
+            # FIX: We must append the 'row' (the student currently being read)
+            # Your version used rec[0], rec[1] which refers to the wrong thing!
+            d = [row[0], row[1], row[2], row[3], row[4]]
+            rec.append(d)
+
+    f.close()
+
+    if found == False:
+        print("No such roll number/student")
+    
+    if found == True:
+        f2 = open('students.csv', 'w', newline='')
+        data2 = csv.writer(f2)
+        data2.writerows(rec) # Write everything back to the file
+        print("Record has been updated successfully")
+        f2.close()
+
+    ans = input("Press any key to continue")
+    
 def search_student():
     srch=input("Enter roll number to search: ")
     f=open('students.csv','r')
