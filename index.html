@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Python Code Display</title>
+</head>
+<body>
+
+<pre>
+def search_student():
+    srch=input("Enter roll number to search: ")
+    f=open('students.csv','r')
+    data=csv.reader(f)
+    h=next(data)
+
+    found=0
+    for row in data:
+        if row[0]==srch:
+            print("Student found")
+            print(tabulate([row], headers=["Roll No", "Name", "Age", "Class", "Phone No"], tablefmt="fancy_grid"))
+            found=1
+            break
+    f.close()
+
+    if found==0:
+        print("Student not found!")
+
+def modify_record():
+    srch = input("\nEnter roll number to modify: ")
+    f = open('students.csv', 'r')
+    data = csv.reader(f)
+    
+    temp_list = []
+    found = 0
+    
+    for row in data:
+        if row[0] == srch:
+            print("\n--- Current Student Details ---")
+            print(tabulate([row], headers=["Roll No", "Name", "Age", "Class", "Phone No"], tablefmt="fancy_grid"))
+            
+            print("\nEnter new details (Press ENTER to keep the current value):")
+            new_name = input(f"Enter New Name [{row[1]}]: ")
+            new_age = input(f"Enter New Age [{row[2]}]: ")
+            new_class = input(f"Enter New Class [{row[3]}]: ")
+            new_phone = input(f"Enter New Phone [{row[4]}]: ")
+            
+            if new_name != "": row[1] = new_name
+            if new_age != "": row[2] = new_age
+            if new_class != "": row[3] = new_class
+            if new_phone != "": row[4] = new_phone
+            
+            found = 1
+        
+        temp_list.append(row)
+    f.close()
+    
+    if found == 1:
+        f = open('students.csv', 'w', newline='')
+        data = csv.writer(f)
+        data.writerows(temp_list)
+        f.close()
+        print("\nRecord updated successfully!")
+    else:
+        print("\nStudent not found!")
+
+
+def view_my_record():
+    srch=input("Enter roll number: ")
+    f=open('students.csv','r')
+    data=csv.reader(f)
+    h=next(data)
+
+    found=0
+    for row in data:
+        if row[0]==srch:
+            print("Student Information")
+            print(tabulate([row], headers=["Roll No", "Name", "Age", "Class", "Phone No"], tablefmt="fancy_grid"))
+            found=1
+            break
+    f.close()
+
+    f2=open('marks.csv', 'r')
+    data2=csv.reader(f2)
+    h2=next(data2)
+
+    for row in data2:
+        if row[0]==srch:
+            print("Student Performance")
+            stats=[[row[0], row[1], row[2], row[3], row[4], row[5], row[6]]]
+            print(tabulate(stats, headers=["Roll No", "s1", "s2", "s3", "Total", "Percentage", "Grade"], tablefmt="fancy_grid"))
+            break
+    f2.close()
+
+def view_graph():
+    srch=input("Enter roll number: ")
+    sub=["s1", "s2", "s3"]
+    
+    f=open('marks.csv','r')
+    data=csv.reader(f)
+    h=next(data)
+
+    found=0
+    for row in data:
+        if row[0]==srch:
+            m=[int(row[1]), int(row[2]),int(row[3])]
+
+            c=plt.bar(sub, m, color='blue')
+            plt.bar_label(c, padding=3)
+            plt.title("Student Performance")
+            plt.ylim(0,110)
+            plt.show()
+            found=1
+            break
+    f.close()
+
+    if found==0:
+        print("Student not found!")
+</pre>
+
+</body>
+</html>
